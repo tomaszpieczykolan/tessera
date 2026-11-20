@@ -3,12 +3,13 @@
 // the back key that closes it. Since dev it is a page over the glass like a light's effects page: built when it opens,
 // gone when it closes, painted from the light's tile (a new state from Home Assistant moves its sliders while it is
 // open), its colour and white shade wishes the tile shows at once, its brightness what the tile's own slider sends.
-// On the smallest, a middle and the largest glass.
+// Includes the high-density 2.16-inch display where the three rows previously clipped.
 import assert from 'node:assert/strict';
 import createFirmware from './firmware.mjs';
 import { connection, configure } from './test_protocol.mjs';
 
 const SHAPES = [
+  { key: 'waveshareamoled216', width: 480, height: 480, dpi: 314, columns: 1, rows: 2 },
   { key: 'cyd', width: 320, height: 240, dpi: 143, columns: 3, rows: 2 },
   { key: 'guition', width: 480, height: 480, dpi: 170, columns: 3, rows: 3 },
   { key: 'jc8012p4a1', width: 1280, height: 800, dpi: 149, columns: 5, rows: 4 },

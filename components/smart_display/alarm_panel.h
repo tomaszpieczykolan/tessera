@@ -224,7 +224,7 @@ inline uint32_t seconds_left(uint32_t ends, uint32_t now) { return ends && now &
 // that and wider than tall puts the keys beside the shield instead, as Home Assistant's dialog stands its modes
 // beside the state. While the alarm counts down or goes off, the keys give way to one big Disarm key, as there.
 // The keypad replaces the card: the dots and a line of words above twelve keys (1-9, clear, 0, OK, the keys of Home
-// Assistant's code dialog), or beside them on wide glass. Every key keeps at least a finger's size (Metrics::touch).
+// Assistant's code dialog), or beside them on wide glass. Keys use the available room on a short display.
 using climate_card::Rect;
 struct Metrics {
   bool large = true;
@@ -374,8 +374,9 @@ inline KeypadLayout keypad_layout(const Metrics &m, int width, int top, int bott
   if (kh * 100 > kw * KEY_TALL_MAX) kh = kw * KEY_TALL_MAX / 100;
   if (kw > ui::mm(KEY_W_MAX_MM)) kw = ui::mm(KEY_W_MAX_MM);
   if (kh > ui::mm(KEY_H_MAX_MM)) kh = ui::mm(KEY_H_MAX_MM);
-  if (kw < m.least_key()) kw = m.least_key();
-  if (kh < m.least_key()) kh = m.least_key();
+  // Keep the bottom row reachable where the card is shorter than four full-size keys.
+  kw = std::max(kw, std::min(m.least_key(), key_room_w));
+  kh = std::max(kh, std::min(m.least_key(), key_room_h));
   const int pad_w = 3 * kw + 2 * g, pad_h = 4 * kh + 3 * g;
   int px0, py0;
   if (l.beside) {
