@@ -1,0 +1,77 @@
+# The Waveshare AMOLED assembly: CO5300 over QSPI, AXP2101 panel reset and CST92xx touch.
+esphome:
+  # Tessera's build uses the 2026.9 mipi_spi command handling.
+  min_version: 2026.9.0
+
+esp32:
+  variant: esp32c6
+  flash_size: 16MB
+
+spi:
+  id: lcd
+  type: quad
+  clk_pin: GPIO0
+  data_pins:
+    - GPIO1
+    - GPIO2
+    - GPIO3
+    - GPIO4
+
+i2c:
+  id: touch_bus
+  sda: GPIO8
+  scl: GPIO7
+  frequency: 400kHz
+
+axp2101_panel_power:
+  i2c_id: touch_bus
+
+logger:
+  hardware_uart: USB_SERIAL_JTAG
+
+output:
+  - platform: template
+    type: float
+    id: gpio_backlight_pwm
+    write_action:
+      - lambda: 'id(my_display)->set_brightness(static_cast<uint8_t>(roundf(state * 255.0f)));'
+
+touchscreen:
+  - platform: cst9220
+    id: ts_touch
+    display: my_display
+    i2c_id: touch_bus
+    reset_pin: GPIO11
+    interrupt_pin: GPIO5
+    update_interval: 20ms
+
+display:
+  - platform: mipi_spi
+    model: CUSTOM
+    id: my_display
+    spi_id: lcd
+    bus_mode: quad
+    cs_pin: GPIO15
+    data_rate: 40MHz
+    dimensions:
+      width: ${PANEL_W}
+      height: ${PANEL_H}
+    color_order: RGB
+    draw_rounding: 2
+    # Match the MADCTL value (0xA0) in Waveshare's XiaoZhi example.
+    transform:
+      swap_xy: true
+      mirror_x: false
+      mirror_y: true
+    # Waveshare's example initializes this panel with its SH8601-compatible command sequence.
+    init_sequence:
+      - [0x11]
+      - delay 120ms
+      - [0xC4, 0x80]
+      - [0x44, 0x01, 0xD1]
+      - [0x35, 0x00]
+      - [0x53, 0x20]
+      - [0x63, 0xFF]
+      - [0x51, 0x00]
+    update_interval: never
+    auto_clear_enabled: false

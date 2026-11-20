@@ -146,7 +146,8 @@
  "limit_boards": {
   "compact": [
    "CYD",
-   "Hosyond"
+   "Hosyond",
+   "Waveshare ESP32-C6-Touch-AMOLED-2.16"
   ],
   "standard": [
    "Guition",

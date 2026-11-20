@@ -182,7 +182,7 @@ inline uint32_t seconds_left(uint32_t ends, uint32_t now) { return ends && now &
 // that and wider than tall puts the keys beside the shield instead, as Home Assistant's dialog stands its modes
 // beside the state. While the alarm counts down or goes off, the keys give way to one big Disarm key, as there.
 // The keypad replaces the card: the dots and a line of words above twelve keys (1-9, clear, 0, OK, the keys of Home
-// Assistant's code dialog), or beside them on wide glass. Every key keeps at least a finger's size (Metrics::touch).
+// Assistant's code dialog), or beside them on wide glass. Keys use the available room on a short display.
 using climate_card::Rect;
 struct Metrics {
   bool large = true;
@@ -295,8 +295,7 @@ struct KeypadLayout {
 };
 // The keypad under the bar. `digits` is how many dots it shows (at least four, like a PIN field, or exactly the
 // alarm's send_after). The keys are as large as the room allows, up to a large phone keypad's: the dots and their line take what
-// they need, above the keys or beside them on wide glass, and the twelve keys share all the rest, a finger's size at
-// the least. People type a code here while a siren goes, so a key of a fixed size in the middle of a large glass
+// they need, above the keys or beside them on wide glass, and the twelve keys share all the rest. People type a code here while a siren goes, so a key of a fixed size in the middle of a large glass
 // was too small (docs/ALARM_PANEL.md, "The keypad").
 inline KeypadLayout keypad_layout(const Metrics &m, int width, int top, int bottom, unsigned digits) {
   KeypadLayout l;
@@ -318,13 +317,15 @@ inline KeypadLayout keypad_layout(const Metrics &m, int width, int top, int bott
   const int room_w = l.beside ? w - info_w - 2 * g : w, room_h = l.beside ? h : h - info_h - 2 * g;
   // Short glass gives up the space between the keys before a key gets smaller than a finger.
   if (4 * m.least_key() + 3 * g > room_h) g = (room_h - 4 * m.least_key()) / 3 > 2 ? (room_h - 4 * m.least_key()) / 3 : 2;
-  int kw = (room_w - 2 * g) / 3, kh = (room_h - 3 * g) / 4;
+  const int key_room_w = (room_w - 2 * g) / 3, key_room_h = (room_h - 3 * g) / 4;
+  int kw = key_room_w, kh = key_room_h;
   if (kw * 10 > kh * KEY_WIDE_MAX) kw = kh * KEY_WIDE_MAX / 10;
   if (kh * 100 > kw * KEY_TALL_MAX) kh = kw * KEY_TALL_MAX / 100;
   if (kw > ui::mm(KEY_W_MAX_MM)) kw = ui::mm(KEY_W_MAX_MM);
   if (kh > ui::mm(KEY_H_MAX_MM)) kh = ui::mm(KEY_H_MAX_MM);
-  if (kw < m.least_key()) kw = m.least_key();
-  if (kh < m.least_key()) kh = m.least_key();
+  // Keep the bottom row reachable where the card is shorter than four full-size keys.
+  kw = std::max(kw, std::min(m.least_key(), key_room_w));
+  kh = std::max(kh, std::min(m.least_key(), key_room_h));
   const int pad_w = 3 * kw + 2 * g, pad_h = 4 * kh + 3 * g;
   int px0, py0;
   if (l.beside) {

@@ -87,6 +87,7 @@ the add-on and the editor offer a module's options only on boards that have it.
   on the tile and on its plain card.
 - **dock** (full): up from the bottom edge opens the Dock, a small drawer at the bottom of the glass (at most 12 cm
   wide, the full width on a 4-inch glass) with every page as a small picture and its name, in one row or two.
+  Short screens use a single row when two would cover the area above the drawer, and shrink the thumbnails to leave room to dismiss it.
   The drawer rides on the finger that opens it: its top stays under the finger until it lets go, and then a flick, or
   more than a quarter of the drawer in view, opens it the rest of the way; less, or a flick down, lets it fall back.
   Let go, it goes on at the finger's speed and comes to rest at its place (`sheet_motion.h`). The page behind it dims in

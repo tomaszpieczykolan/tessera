@@ -3,7 +3,7 @@
 // the back key that closes it. Since dev it is a page over the glass like a light's effects page: built when it opens,
 // gone when it closes, painted from the light's tile (a new state from Home Assistant moves its sliders while it is
 // open), its colour and white shade wishes the tile shows at once, its brightness what the tile's own slider sends.
-// On the smallest, a middle and the largest glass.
+// Includes the high-density 2.16-inch display where the three rows previously clipped.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import createModule from '../src/wasm/firmware_preview.js';
@@ -11,6 +11,7 @@ import { connection, configure } from './test_protocol.mjs';
 
 const wasmBinary = readFileSync(new URL('../src/wasm/firmware_preview.wasm', import.meta.url));
 const SHAPES = [
+  { key: 'waveshareamoled216', width: 480, height: 480, dpi: 314, columns: 1, rows: 2 },
   { key: 'cyd', width: 320, height: 240, dpi: 143, columns: 3, rows: 2 },
   { key: 'guition', width: 480, height: 480, dpi: 170, columns: 3, rows: 3 },
   { key: 'jc8012p4a1', width: 1280, height: 800, dpi: 149, columns: 5, rows: 4 },
@@ -94,4 +95,4 @@ for (const shape of SHAPES) {
   m._preview_dark(0); tick();
   assert.equal(ground(), light, `${shape.key}: and light again`);
 }
-console.log('PASS colour card: opened by a hold, its rows, following Home Assistant, its wishes and the tile slider\'s brightness, its back key, on cyd, guition, jc8012p4a1');
+console.log('PASS colour card: opened by a hold, its rows, following Home Assistant, its wishes and the tile slider\'s brightness, its back key, on ' + SHAPES.map(shape => shape.key).join(', '));

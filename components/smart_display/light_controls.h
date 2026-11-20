@@ -175,7 +175,8 @@ inline void setup(lv_obj_t *parent, const lv_font_t *font, int width, int height
   const int wanted = ui::px(large ? 122 : 60), gap = ui::px(large ? 12 : 5);
   const int least = ui::touch_min() + lv_font_get_line_height(font) + ui::px(12);
   const int room = height - top - ui::px(large ? 18 : 8);
-  spacing = std::max(least, std::min(wanted, (room + gap) / (3 + extra)));
+  const int available = (room + gap) / (3 + extra);
+  spacing = std::clamp(wanted, std::min(least, available), available);
   row_gap = gap; glass_h = height;
   int margin = ui::px(large ? 20 : 12), w = width - 2 * margin, card_h = spacing - gap;
   int inset = ui::px(large ? 18 : 10), text_y = ui::px(large ? 14 : 5), track_h = ui::px(large ? 32 : 18);

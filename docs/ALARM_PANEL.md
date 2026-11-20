@@ -20,8 +20,8 @@ codes lock the keypad for 30 seconds, and every wrong code after that doubles th
 The keypad takes the card's place right under its bar, whose name says what the code is for (Disarm, Arm away). The
 dots and one line of words stand above the keys, or beside them on glass at least 1.3 times as wide as it is tall.
 
-- **The keys are as large as the room allows.** The twelve keys share all the room the dots leave, a finger's size at
-  the least. A key is never more than 2.1 times as wide as it is tall, or more than 1.4 times as tall as it is wide.
+- **The keys are as large as the room allows.** The twelve keys share the room the dots leave. On a short display, key height
+  shrinks to fit all four rows. The keypad aims for keys at most 2.1 times as wide as they are tall, or 1.4 times as tall as they are wide.
 - **Up to a large phone keypad's size.** A key stops growing at 24 mm wide and 18 mm tall (`KEY_W_MAX_MM`,
   `KEY_H_MAX_MM`), so a 7 or 10 inch screen shows a keypad of a hand's size in its middle instead of keys of a hand's
   width each. On the CYD and the 4 inch boards the room runs out first.

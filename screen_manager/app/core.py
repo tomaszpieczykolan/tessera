@@ -1,5 +1,6 @@
 """Pure validation, firmware generation and bounded display protocol."""
 import base64
+from collections import Counter
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import hashlib
@@ -2816,10 +2817,20 @@ def alert_service(node, action='show_alert'):
     return f"esphome.{node.replace('-', '_')}_{action}" if isinstance(node, str) and node else None
 
 def limit_boards():
-    """{look: the catalog's names of the boards with that look} (boards.json), so whatever shows the alert limits
-    says whose limit is whose without naming a board itself."""
-    return {look: list(dict.fromkeys(SHAPES[board].get('catalog', {}).get('name', board) for board in BOARD_KEYS
-                                     if SHAPES[board].get('look') == look)) for look in ALERT_LIMITS}
+    """Name the boards for each look, using models for a maker's less common look."""
+    catalogs = {look: [SHAPES[board]['catalog'] for board in BOARD_KEYS if SHAPES[board].get('look') == look]
+                for look in ALERT_LIMITS}
+    counts = {look: Counter(board['name'] for board in boards) for look, boards in catalogs.items()}
+    result = {}
+    for look, boards in catalogs.items():
+        labels = []
+        for board in boards:
+            maker = board['name']
+            use_model = any(other != look and count[maker] >= counts[look][maker]
+                            for other, count in counts.items())
+            labels.append(f"{maker} {board['model']}" if use_model else maker)
+        result[look] = list(dict.fromkeys(labels))
+    return result
 
 def alert_reference():
     """Everything the Alerts cheatsheet shows besides the screens themselves, in the editor's language (app 0.2.90)."""

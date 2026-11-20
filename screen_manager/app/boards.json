@@ -4111,6 +4111,116 @@
   "wide_slots": false,
   "width": 1024
  },
+ "checkout/waveshareamoled216.yaml": {
+  "alert": {
+   "line": 36,
+   "title_line": 47
+  },
+  "battery": false,
+  "board": "waveshareamoled216",
+  "can_standby": true,
+  "catalog": {
+   "calibrate": false,
+   "choices": {},
+   "inch": 2.2,
+   "model": "ESP32-C6-Touch-AMOLED-2.16",
+   "name": "Waveshare",
+   "order": 32,
+   "settings": [],
+   "status": "experimental",
+   "touch": "CST9220 / CST9217"
+  },
+  "chip": "ESP32-C6",
+  "columns": 1,
+  "dimmable": true,
+  "dpi": 314,
+  "features": [],
+  "firmware": "0.61.0",
+  "fonts": {
+   "headline": 40,
+   "icon": 62,
+   "icon_home": 55,
+   "icon_mini": 40,
+   "label": 24,
+   "setpoint": 88,
+   "sublabel": 24,
+   "sublabel_big": 31,
+   "watch_icon": 26,
+   "watch_value": 48
+  },
+  "height": 480,
+  "hotspot": true,
+  "look": "compact",
+  "max_bar_items": 6,
+  "max_pages": 8,
+  "max_tiles": 64,
+  "modules": [
+   "dock",
+   "vacuum_card",
+   "cover_groups",
+   "clock_faces",
+   "doorbell",
+   "call",
+   "text_card",
+   "light_presets",
+   "todo",
+   "text_edit",
+   "sections"
+  ],
+  "orientations": {
+   "landscape": {
+    "columns": 1,
+    "height": 480,
+    "max": [
+     2,
+     3
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 0,
+    "rows": 2,
+    "width": 480
+   },
+   "portrait": {
+    "columns": 1,
+    "height": 480,
+    "max": [
+     2,
+     3
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 0,
+    "rows": 2,
+    "width": 480
+   }
+  },
+  "own_icons": true,
+  "rows": 2,
+  "section": {
+   "band": 44,
+   "ink_top": 6,
+   "line": 28,
+   "title_top": 16
+  },
+  "spacing": {
+   "circle": 79,
+   "gap": 8,
+   "gap_y": 4,
+   "margin": 9,
+   "page_bar": 79,
+   "radius": 40,
+   "tile_pad": 18,
+   "top": 71
+  },
+  "tier": "full",
+  "wide_slots": false,
+  "width": 480
+ },
  "checkout/wavesharep4.yaml": {
   "added_icons": {
    "materialdesign_icons": [
@@ -10950,6 +11060,116 @@
   "wide_slots": false,
   "width": 1024
  },
+ "packages/waveshareamoled216.yaml": {
+  "alert": {
+   "line": 36,
+   "title_line": 47
+  },
+  "battery": false,
+  "board": "waveshareamoled216",
+  "can_standby": true,
+  "catalog": {
+   "calibrate": false,
+   "choices": {},
+   "inch": 2.2,
+   "model": "ESP32-C6-Touch-AMOLED-2.16",
+   "name": "Waveshare",
+   "order": 32,
+   "settings": [],
+   "status": "experimental",
+   "touch": "CST9220 / CST9217"
+  },
+  "chip": "ESP32-C6",
+  "columns": 1,
+  "dimmable": true,
+  "dpi": 314,
+  "features": [],
+  "firmware": "0.61.0",
+  "fonts": {
+   "headline": 40,
+   "icon": 62,
+   "icon_home": 55,
+   "icon_mini": 40,
+   "label": 24,
+   "setpoint": 88,
+   "sublabel": 24,
+   "sublabel_big": 31,
+   "watch_icon": 26,
+   "watch_value": 48
+  },
+  "height": 480,
+  "hotspot": true,
+  "look": "compact",
+  "max_bar_items": 6,
+  "max_pages": 8,
+  "max_tiles": 64,
+  "modules": [
+   "dock",
+   "vacuum_card",
+   "cover_groups",
+   "clock_faces",
+   "doorbell",
+   "call",
+   "text_card",
+   "light_presets",
+   "todo",
+   "text_edit",
+   "sections"
+  ],
+  "orientations": {
+   "landscape": {
+    "columns": 1,
+    "height": 480,
+    "max": [
+     2,
+     3
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 0,
+    "rows": 2,
+    "width": 480
+   },
+   "portrait": {
+    "columns": 1,
+    "height": 480,
+    "max": [
+     2,
+     3
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 0,
+    "rows": 2,
+    "width": 480
+   }
+  },
+  "own_icons": true,
+  "rows": 2,
+  "section": {
+   "band": 44,
+   "ink_top": 6,
+   "line": 28,
+   "title_top": 16
+  },
+  "spacing": {
+   "circle": 79,
+   "gap": 8,
+   "gap_y": 4,
+   "margin": 9,
+   "page_bar": 79,
+   "radius": 40,
+   "tile_pad": 18,
+   "top": 71
+  },
+  "tier": "full",
+  "wide_slots": false,
+  "width": 480
+ },
  "packages/wavesharep4.yaml": {
   "added_icons": {
    "materialdesign_icons": [
@@ -13670,6 +13890,116 @@
   "tier": "full",
   "wide_slots": false,
   "width": 1024
+ },
+ "waveshareamoled216": {
+  "alert": {
+   "line": 36,
+   "title_line": 47
+  },
+  "battery": false,
+  "board": "waveshareamoled216",
+  "can_standby": true,
+  "catalog": {
+   "calibrate": false,
+   "choices": {},
+   "inch": 2.2,
+   "model": "ESP32-C6-Touch-AMOLED-2.16",
+   "name": "Waveshare",
+   "order": 32,
+   "settings": [],
+   "status": "experimental",
+   "touch": "CST9220 / CST9217"
+  },
+  "chip": "ESP32-C6",
+  "columns": 1,
+  "dimmable": true,
+  "dpi": 314,
+  "features": [],
+  "firmware": "0.61.0",
+  "fonts": {
+   "headline": 40,
+   "icon": 62,
+   "icon_home": 55,
+   "icon_mini": 40,
+   "label": 24,
+   "setpoint": 88,
+   "sublabel": 24,
+   "sublabel_big": 31,
+   "watch_icon": 26,
+   "watch_value": 48
+  },
+  "height": 480,
+  "hotspot": true,
+  "look": "compact",
+  "max_bar_items": 6,
+  "max_pages": 8,
+  "max_tiles": 64,
+  "modules": [
+   "dock",
+   "vacuum_card",
+   "cover_groups",
+   "clock_faces",
+   "doorbell",
+   "call",
+   "text_card",
+   "light_presets",
+   "todo",
+   "text_edit",
+   "sections"
+  ],
+  "orientations": {
+   "landscape": {
+    "columns": 1,
+    "height": 480,
+    "max": [
+     2,
+     3
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 0,
+    "rows": 2,
+    "width": 480
+   },
+   "portrait": {
+    "columns": 1,
+    "height": 480,
+    "max": [
+     2,
+     3
+    ],
+    "min": [
+     1,
+     1
+    ],
+    "rotation": 0,
+    "rows": 2,
+    "width": 480
+   }
+  },
+  "own_icons": true,
+  "rows": 2,
+  "section": {
+   "band": 44,
+   "ink_top": 6,
+   "line": 28,
+   "title_top": 16
+  },
+  "spacing": {
+   "circle": 79,
+   "gap": 8,
+   "gap_y": 4,
+   "margin": 9,
+   "page_bar": 79,
+   "radius": 40,
+   "tile_pad": 18,
+   "top": 71
+  },
+  "tier": "full",
+  "wide_slots": false,
+  "width": 480
  },
  "wavesharep4": {
   "added_icons": {

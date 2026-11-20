@@ -196,6 +196,18 @@ static void test_layouts() {
       if (digits == 4) std::printf("  %-24s key %3dx%3d px = %2dx%2d mm%s\n", g.name, key.w, key.h, key.w * 25 / g.dpi, key.h * 25 / g.dpi, k.beside ? ", dots beside" : "");
     }
   }
+  ui::configure(314, "compact");
+  Metrics compact;
+  compact.large = false;
+  compact.touch = ui::touch_min();
+  compact.text_h = ui::px(16);
+  compact.side = ui::px(10);
+  const int top = ui::px(56), bottom = 480 - ui::px(8);
+  const KeypadLayout keypad = keypad_layout(compact, 480, top, bottom, 4);
+  for (const Rect &key : keypad.keys) {
+    assert(!key.empty() && inside(key, 480, top, bottom));
+    assert(apart(key, keypad.dots) && apart(key, keypad.line));
+  }
   ui::configure(170, "standard");
 }
 

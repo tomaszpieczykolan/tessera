@@ -789,7 +789,16 @@ class Run:
         # Another layout than the one on the glass (hello_again left PAGE_TITLES[:-1]), so the commit builds a page.
         record, values, bars, region = send_layout.configuration(grid, now=MOMENT, titles=PAGE_TITLES,
                                                                  pages=len(PAGE_TITLES))
-        sensor = next((i for i, v in enumerate(values) if str(v.get('entity', '')).startswith('sensor.')), None)
+        tiles = send_layout.compile_tiles(record['layout'], grid)
+        sensor = next((i for i, tile in enumerate(tiles)
+                       if tile['slot'] < grid.slots and tile['entity'].startswith('sensor.')), None)
+        if sensor is None:
+            # On a two-tile page, put the sensor first so the commit can build it immediately.
+            first_sensor = next(i for i, tile in enumerate(send_layout.demo_layout()['tiles'])
+                                if tile['entity'].startswith('sensor.'))
+            record, values, bars, region = send_layout.configuration(grid, rotate=first_sensor, now=MOMENT,
+                                                                     titles=PAGE_TITLES, pages=len(PAGE_TITLES))
+            sensor = next(i for i, value in enumerate(values) if value['entity'].startswith('sensor.'))
         start = len(self.lines)
         await self.sender.synchronize(self.inbox.object_id, record, region, values, bars)
         if sensor is not None:

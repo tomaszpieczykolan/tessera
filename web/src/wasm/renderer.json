@@ -64,6 +64,10 @@
     {
       "dpi": 294,
       "look": "standard"
+    },
+    {
+      "dpi": 314,
+      "look": "compact"
     }
   ]
 }

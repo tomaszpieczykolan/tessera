@@ -359,23 +359,31 @@ inline bool build(bool finger) {
   // The columns of one drawer's width: every page in two rows when each picture keeps at least 13 mm (no more columns
   // than that), each picture at most 32 mm, and so many that the drawer stays within half the glass.
   auto item_w_of = [&](int cols) { return (room_w - (cols - 1) * gap) / cols; };
-  // A picture has the glass's proportions, whatever the drawer's width.
-  auto item_h_of = [&](int cols) { return inset + (item_w_of(cols) - 2 * inset) * H / glass + ui::mm(1) + line + inset; };
-  // One row when every page fits in it, two otherwise; the dots when they do not all fit in two.
-  auto rows_of = [&](int cols) { return pages > cols ? 2 : 1; };
-  auto drawer_of = [&](int cols) {
-    return grab + rows_of(cols) * item_h_of(cols) + (rows_of(cols) - 1) * gap + (pages > 2 * cols ? dots_h : 0) + pad;
+  // A picture has the glass's proportions. Use one row when two leave too little room to tap above the drawer.
+  auto item_h_for = [&](int width) { return (width - 2 * inset) * H / glass + ui::mm(1) + line + 2 * inset; };
+  int max_rows = 2;
+  auto rows_of = [&](int cols) { return pages > cols ? max_rows : 1; };
+  auto frame_of = [&](int cols) {
+    return grab + (rows_of(cols) - 1) * gap + (pages > max_rows * cols ? dots_h : 0) + pad;
   };
+  auto drawer_of = [&](int cols) { return frame_of(cols) + rows_of(cols) * item_h_for(item_w_of(cols)); };
   const int most = std::max(1, (room_w + gap) / (ui::mm(13) + gap));
   // No picture wider than 32 mm, so a few pages stand side by side in one row instead of two rows of large ones.
   const int fewest = (room_w + gap + ui::mm(32) + gap - 1) / (ui::mm(32) + gap);
   int cols = std::min(std::max({1, (pages + 1) / 2, fewest}), most);
   while (cols < most && drawer_of(cols) > H / 2) ++cols;
-  const int per_view = 2 * cols;
+  if (drawer_of(cols) > H - ui::touch_min()) max_rows = 1;
+  const int per_view = max_rows * cols, rows = rows_of(cols), frame = frame_of(cols);
   views = (pages + per_view - 1) / per_view;
-  const int item_w = item_w_of(cols), item_h = item_h_of(cols), pic_w = item_w - 2 * inset, pic_h = pic_w * H / glass;
-  const int rows = rows_of(cols), band = rows * item_h + (rows - 1) * gap;
-  drawer_h = drawer_of(cols);
+
+  // Keep room for the dismiss tap and drag. Centre the thumbnails if a short display needs smaller pictures.
+  const int height_limit = std::min(H - ui::touch_min(), H * 3 / 4);
+  const int picture_limit = std::max(1, (height_limit - frame) / rows - item_h_for(2 * inset));
+  const int item_w = std::min(item_w_of(cols), 2 * inset + std::max(1, picture_limit * glass / H));
+  const int left = item_w == item_w_of(cols) ? pad : (W - cols * item_w - (cols - 1) * gap) / 2;
+  const int item_h = item_h_for(item_w), pic_w = item_w - 2 * inset, pic_h = pic_w * H / glass;
+  const int band = rows * item_h + (rows - 1) * gap;
+  drawer_h = frame + rows * item_h;
   // The drawer reaches below the glass by its corner and the overshoot's way, so the bottom never shows a gap.
   below = std::max(ui::mm(5), drawer_h / 8);
   corner = ui::mm(6);
@@ -424,7 +432,7 @@ inline bool build(bool finger) {
       lv_obj_remove_style_all(item);
       lv_obj_remove_flag(item, LV_OBJ_FLAG_SCROLLABLE);
       lv_obj_add_flag(item, LV_OBJ_FLAG_EVENT_BUBBLE);
-      lv_obj_set_pos(item, pad + col * (item_w + gap), row * (item_h + gap));
+      lv_obj_set_pos(item, left + col * (item_w + gap), row * (item_h + gap));
       lv_obj_set_size(item, item_w, item_h);
       lv_obj_set_style_radius(item, ui::mm(3), 0);
       // Under a finger the page dims a little; the page on the glass has its ring and its name in the accent.
