@@ -10,7 +10,7 @@ packages:
 substitutions:
   BOARD_ID: "waveshareamoled216"
   DEVICE_NAME: "waveshareamoled216-new"
-  DEVICE_FRIENDLY_NAME: "My Waveshare"
+  DEVICE_FRIENDLY_NAME: "Waveshare AMOLED 2.16"
   PANEL_W: "480"
   PANEL_H: "480"
   DISPLAY_DPI: "314.270"
@@ -18,7 +18,6 @@ substitutions:
   GRID_ROWS: "2"
   LVGL_BUFFER_SIZE: "12%"
   TOUCH_CONTROLLER: "CST9220 / CST9217"
-  # Physical testing found both screen axes reversed with the original transform.
-  TOUCH_SWAP_XY: "true"
-  TOUCH_MIRROR_X: "true"
+  TOUCH_SWAP_XY: "false"
+  TOUCH_MIRROR_X: "false"
   TOUCH_MIRROR_Y: "false"
